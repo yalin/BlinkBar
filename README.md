@@ -71,7 +71,11 @@ reported to reject unofficial apps. Live view does not work with those.
   to say what the app works with. The project contains no Blink software, logos
   or artwork.
 
-If you represent Blink or Amazon and have a concern, please open an issue.
+### For Blink and Amazon
+
+If you represent Blink or Amazon and have a concern about this project, please
+[open an issue](https://github.com/yalin/BlinkBar/issues). I will respond
+promptly and in good faith, and will change or take down the project if you ask.
 
 ## License
 
