@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Swift
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.app/
+
+# Never commit recorded video or saved sessions
+*.ts
+*.mp4
+*.h264
+.session.json*
+.env
