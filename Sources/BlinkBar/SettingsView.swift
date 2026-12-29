@@ -8,6 +8,7 @@ struct SettingsView: View {
     @State private var email = ""
     @State private var password = ""
     @State private var code = ""
+    @State private var acceptsRisk = false
     @State private var launchesAtLogin = SMAppService.mainApp.status == .enabled
 
     var body: some View {
@@ -37,15 +38,23 @@ struct SettingsView: View {
         .formStyle(.grouped)
         .disabled(model.isBusy)
         .overlay { if model.isBusy { ProgressView() } }
-        .frame(width: 420, height: 420)
+        .frame(width: 420, height: 460)
     }
 
     @ViewBuilder private var credentials: some View {
         TextField("Email", text: $email)
             .textContentType(.username)
         PasswordField(text: $password, onSubmit: signIn)
+        Toggle(isOn: $acceptsRisk) {
+            Text("I understand and use this app at my own risk")
+            Text(
+                "Unofficial app, not affiliated with Blink or Amazon. Using it may conflict "
+                    + "with Blink's terms, and Blink could restrict your account."
+            )
+        }
+        .toggleStyle(.checkbox)
         Button("Sign In", action: signIn)
-            .disabled(email.isEmpty || password.isEmpty)
+            .disabled(!canSignIn)
         Text("Your password is sent to Blink only and is not stored.")
             .font(.caption)
             .foregroundStyle(.secondary)
@@ -75,8 +84,10 @@ struct SettingsView: View {
         }
     }
 
+    private var canSignIn: Bool { acceptsRisk && !email.isEmpty && !password.isEmpty }
+
     private func signIn() {
-        guard !email.isEmpty, !password.isEmpty else { return }
+        guard canSignIn else { return }
         model.signIn(email: email.trimmingCharacters(in: .whitespaces), password: password)
         password = ""
     }

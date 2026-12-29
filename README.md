@@ -3,10 +3,9 @@
 A small macOS menu bar app that shows the live view of one Blink camera.
 Click the icon to watch, click again to stop.
 
-This is an unofficial personal project. It is not made, supported or endorsed
-by Blink or Amazon. It uses Blink's private API, identifies itself during
-sign-in the way Blink's iPhone app does, and may stop working at any time.
-Check Blink's terms before you use it.
+> **Unofficial. Use at your own risk.** This project is not affiliated with,
+> endorsed or supported by Blink, Immedia Semiconductor or Amazon. Read the
+> [disclaimer](#disclaimer) before you use it.
 
 ## Features
 
@@ -53,6 +52,31 @@ If that cannot find the `Testing` module, Command Line Tools are selected. Use
 
 Some cameras are served by newer relays (`*.rms.blink.amazon.dev`) that are
 reported to reject unofficial apps. Live view does not work with those.
+
+## Disclaimer
+
+- This is a non-commercial hobby project for viewing **your own** cameras with
+  **your own** account. Do not use it to access anyone else's.
+- It uses Blink's private API, which is not offered for third-party apps, and
+  identifies itself during sign-in the way Blink's iPhone app does. This may
+  conflict with [Blink's terms](https://blinkforhome.com/terms-of-service),
+  which let Blink suspend or close an account at any time.
+- Whether to use it is your decision and your responsibility. You are
+  responsible for following Blink's terms and the laws that apply to you.
+- It can stop working at any time. Do not rely on it for safety or security.
+- It is provided "as is", without warranty of any kind. The author is not
+  liable for any loss or damage, including a lost account, as set out in the
+  [license](LICENSE).
+- "Blink" and "Amazon" are trademarks of their owners. They are used here only
+  to say what the app works with. The project contains no Blink software, logos
+  or artwork.
+
+If you represent Blink or Amazon and have a concern, please open an issue.
+
+## License
+
+[MIT](LICENSE). It covers this project's code only and gives no rights to
+Blink's services or trademarks.
 
 ## Credits
 
